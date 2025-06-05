@@ -24,7 +24,7 @@ export async function GET(request: NextRequest) {
     }
 
     // Replace this URL with your actual backend API endpoint
-    const BACKEND_API_URL = process.env.BACKEND_API_URL || 'http://localhost:8000';
+    const BACKEND_API_URL = 'http://localhost:8000';
     
     const response = await fetch(
       `${BACKEND_API_URL}/employees/search?skill=${encodeURIComponent(skill)}&min_experience=${minExperience}`,
