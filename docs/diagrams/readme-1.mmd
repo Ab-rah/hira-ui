@@ -1,0 +1,4 @@
+flowchart TD
+    B[Browser] --> NX[Next.js app<br/>HiraChatbot component]
+    NX --> PR[/api/chat · /api/employees/search<br/>proxy routes/]
+    PR --> BE[Hira backend<br/>FastAPI RAG service :8000]

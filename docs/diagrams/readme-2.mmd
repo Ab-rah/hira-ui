@@ -1,0 +1,7 @@
+flowchart TD
+    A(["Enter a talent request"]) --> B["Choose the search mode"]
+    B --> C{"Chat mode?"}
+    C -->|Yes| D["Send a conversational query"]
+    C -->|No| E["Submit structured filters"]
+    style A fill:#164e63,color:#fff,stroke:#0891b2
+    style C fill:#fef3c7,color:#78350f,stroke:#b45309

@@ -8,6 +8,12 @@ The web front end for **Hira**, an HR talent-search assistant. Ask questions in 
 
 [Project guide and source map](./project.md)
 
+## Implementation notes
+
+Structured search has its own server route alongside the chat proxy. Follow the request through the route before debugging the chat component. A missing filter and an empty response require different tests.
+
+[Inspect route.ts](./hira/src/app/api/employees/search/route.ts)
+
 ## Features
 
 - **Chat interface** — conversational queries with quick-prompt starters, loading and error states, auto-scrolling message history.
@@ -16,24 +22,15 @@ The web front end for **Hira**, an HR talent-search assistant. Ask questions in 
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    B[Browser] --> NX[Next.js app<br/>HiraChatbot component]
-    NX --> PR[/api/chat · /api/employees/search<br/>proxy routes/]
-    PR --> BE[Hira backend<br/>FastAPI RAG service :8000]
-```
+![hira-ui — Architecture](docs/diagrams/readme-1.png)
+
+[Open full-size diagram](docs/diagrams/readme-1.png) · [Mermaid source](docs/diagrams/readme-1.mmd)
 
 ## Workflow and verification
 
-```mermaid
-flowchart TD
-    A(["Enter a talent request"]) --> B["Choose the search mode"]
-    B --> C{"Chat mode?"}
-    C -->|Yes| D["Send a conversational query"]
-    C -->|No| E["Submit structured filters"]
-    style A fill:#164e63,color:#fff,stroke:#0891b2
-    style C fill:#fef3c7,color:#78350f,stroke:#b45309
-```
+![hira-ui — Workflow and verification](docs/diagrams/readme-2.png)
+
+[Open full-size diagram](docs/diagrams/readme-2.png) · [Mermaid source](docs/diagrams/readme-2.mmd)
 
 **Suggested check** — Inspect the two route handlers with a test backend. Confirm filters arrive as separate fields and that an expired session cannot leave an earlier candidate list visible as a new result.
 
