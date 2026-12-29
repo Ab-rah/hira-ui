@@ -2,6 +2,10 @@
 
 The web front end for **Hira**, an HR talent-search assistant. Ask questions in plain English (*"Find Python developers with 5+ years of experience"*) or run a structured skill/experience search, and get candidate matches back from the Hira RAG backend.
 
+![Hira HR talent-search chat UI](docs/screenshot.png)
+
+> Live demo: https://hira-ui-uyng.vercel.app
+
 ## Features
 
 - **Chat interface** — conversational queries with quick-prompt starters, loading and error states, auto-scrolling message history.
