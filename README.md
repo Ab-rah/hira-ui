@@ -6,6 +6,8 @@ The web front end for **Hira**, an HR talent-search assistant. Ask questions in 
 
 > Live demo: https://hira-ui-uyng.vercel.app
 
+[Project guide and source map](./project.md)
+
 ## Features
 
 - **Chat interface** — conversational queries with quick-prompt starters, loading and error states, auto-scrolling message history.
@@ -20,6 +22,20 @@ flowchart LR
     NX --> PR[/api/chat · /api/employees/search<br/>proxy routes/]
     PR --> BE[Hira backend<br/>FastAPI RAG service :8000]
 ```
+
+## Workflow and verification
+
+```mermaid
+flowchart TD
+    A(["Enter a talent request"]) --> B["Choose the search mode"]
+    B --> C{"Chat mode?"}
+    C -->|Yes| D["Send a conversational query"]
+    C -->|No| E["Submit structured filters"]
+    style A fill:#164e63,color:#fff,stroke:#0891b2
+    style C fill:#fef3c7,color:#78350f,stroke:#b45309
+```
+
+**Suggested check** — Inspect the two route handlers with a test backend. Confirm filters arrive as separate fields and that an expired session cannot leave an earlier candidate list visible as a new result.
 
 ## Tech stack
 
